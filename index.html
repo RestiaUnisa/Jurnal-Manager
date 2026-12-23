@@ -155,6 +155,70 @@
         .accordion-open {
             animation: expandDown 0.2s ease-out forwards;
         }
+
+
+        /* ===== JurnalManager visual refinement (presentation-only) ===== */
+        :root {
+            color-scheme: light;
+            --jm-ink: #172033;
+            --jm-muted: #64748b;
+            --jm-line: #e5eaf2;
+            --jm-surface: #ffffff;
+            --jm-canvas: #f5f7fb;
+            --jm-accent: #315fe8;
+        }
+        html { scroll-behavior: smooth; }
+        body { background: var(--jm-canvas); color: var(--jm-ink); }
+        button, input, select, textarea { font: inherit; }
+        button { -webkit-tap-highlight-color: transparent; }
+        button:focus-visible, a:focus-visible, input:focus-visible,
+        select:focus-visible, textarea:focus-visible {
+            outline: 3px solid rgba(49,95,232,.28) !important;
+            outline-offset: 2px;
+        }
+        ::selection { background: rgba(49,95,232,.16); }
+        #sidebar { box-shadow: 12px 0 32px rgba(15,23,42,.08); }
+        #sidebar nav { padding-top: 1.25rem; }
+        .nav-btn { min-height: 44px; letter-spacing: -.01em; }
+        .nav-btn:not(.bg-brand-600):hover { transform: translateX(2px); }
+        header { min-height: 68px; box-shadow: 0 1px 0 rgba(15,23,42,.02); }
+        main { background: var(--jm-canvas); }
+        main > section { animation: jmFadeIn .18s ease-out; }
+        .bg-white.rounded-2xl, .bg-white.rounded-xl {
+            border-color: var(--jm-line) !important;
+            box-shadow: 0 2px 10px rgba(15,23,42,.035);
+        }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-xl { border-radius: .8rem; }
+        button:not(:disabled) { transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .16s ease; }
+        button:disabled { opacity: .58; cursor: not-allowed; }
+        input, select, textarea { min-height: 40px; border-radius: .7rem; }
+        textarea { min-height: 96px; }
+        table { border-collapse: separate; border-spacing: 0; }
+        th { color: #475569; font-weight: 700; letter-spacing: .025em; }
+        td, th { border-color: var(--jm-line); }
+        tr:hover td { background-color: #f8faff; }
+        .custom-scrollbar { scrollbar-width: thin; scrollbar-color: #cbd5e1 #f1f5f9; }
+        #naskahModal, #loaModal { backdrop-filter: blur(5px); }
+        #naskahModal > div, #loaModal > div { box-shadow: 0 24px 80px rgba(15,23,42,.22); }
+        #toastContainer { z-index: 100; }
+        @keyframes jmFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) {
+            header { padding-top: .7rem; padding-bottom: .7rem; }
+            #sidebar { width: min(19rem, 86vw); }
+            .nav-btn { min-height: 46px; }
+            #naskahModal > div, #loaModal > div { max-height: 94dvh; border-radius: 1rem; }
+            input, select, textarea { font-size: 16px !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+        @media print {
+            #sidebar, header, button, #toastContainer { display: none !important; }
+            body, main { background: #fff !important; }
+            .shadow, .shadow-sm, .shadow-md { box-shadow: none !important; }
+        }
+
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
@@ -172,7 +236,7 @@
                 </div>
                 <div>
                     <h1 class="text-white font-bold text-sm leading-tight tracking-tight">JurnalManager</h1>
-                    <p class="text-[11px] text-slate-400">Manajemen Jurnal • 21 Kolom</p>
+                    <p class="text-[11px] text-slate-400">Manajemen Jurnal</p>
                 </div>
             </div>
 
@@ -218,7 +282,7 @@
                     </button>
                     <div>
                         <h2 id="pageTitle" class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Dashboard & Edisi</h2>
-                        <p class="text-xs text-slate-500 hidden sm:block">Manajemen jurnal modern — 21 kolom tampil rapi dalam 1 layar tanpa geser samping</p>
+                        <p class="text-xs text-slate-500 hidden sm:block"></p>
                     </div>
                 </div>
 
@@ -279,7 +343,7 @@
                         <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
                             <h3 class="text-base font-bold text-slate-900">Aktivitas Naskah Terkini</h3>
                             <button onclick="switchTab('naskah')" class="text-xs font-semibold text-brand-600 hover:text-brand-700 flex items-center gap-1.5">
-                                Lihat Semua (21 Kolom Fit 1 Layar) <i class="fa-solid fa-arrow-right"></i>
+                                Lihat Semua <i class="fa-solid fa-arrow-right"></i>
                             </button>
                         </div>
                         <div class="divide-y divide-slate-100" id="recentListContainer">
@@ -295,7 +359,7 @@
                         <div class="px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
                             <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600">
                                 <i class="fa-solid fa-layer-group text-brand-600"></i>
-                                <span>Menampilkan <strong id="totalFilteredCount" class="text-slate-900">0</strong> naskah. Klik baris atau tombol <b>21 Kolom</b> untuk membuka detail lengkap ke bawah (tanpa geser samping).</span>
+                                <span><strong id="totalFilteredCount" class="text-slate-900">0</strong> naskah</span>
                             </div>
                             <button onclick="resetFilters()" class="text-xs font-medium text-slate-600 hover:text-brand-600 flex items-center gap-1.5">
                                 <i class="fa-solid fa-rotate-left"></i> Reset Filter
@@ -623,7 +687,7 @@ function handleSendLoA(payload) {
             <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
                 <div>
                     <h3 id="modalTitle" class="text-base font-bold">Tambah Naskah Baru</h3>
-                    <p class="text-[11px] text-slate-400">Lengkapi 21 kolom data naskah melalui 4 tab yang rapi.</p>
+                    <p class="text-[11px] text-slate-400">Lengkapi informasi naskah melalui 4 bagian.</p>
                 </div>
                 <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -849,7 +913,7 @@ function handleSendLoA(payload) {
         // =========================================================================
         const STORAGE_KEY = 'jurnal_manager_v2_data';
         const SCRIPT_URL_KEY = 'jurnal_manager_script_url';
-        const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyGUtAdou2u-VjWeYiif02jiOKJupn8-Yc9BDTV3o7lKXsQs95qCUpLC-zLmIVfl6-3cA/exec";
+        const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbynwVRZu7plN281qzS5v6moCBLZ6ga2Iny4o5uWlOIrKZ9Rx3vtjKLwS6q8Q_ukucliZg/exec";
         const EDITOR_LIST_KEY = 'jurnal_manager_v2_editors';
         const REVIEWER_LIST_KEY = 'jurnal_manager_v2_reviewers';
 
@@ -1124,7 +1188,7 @@ function handleSendLoA(payload) {
             const tabs = ['dashboard', 'naskah', 'drive', 'integrasi'];
             const titles = {
                 dashboard: 'Dashboard & Edisi',
-                naskah: 'Data Naskah (21 Kolom — Fit 1 Layar)',
+                naskah: 'Data Naskah',
                 drive: 'Folder Google Drive (Per Edisi)',
                 integrasi: 'Integrasi & Code.gs'
             };
@@ -1393,7 +1457,7 @@ function handleSendLoA(payload) {
                             <div class="flex gap-1">
                                 <button onclick="toggleRowDetail('${escapeHtml(item.id)}')" class="flex-1 px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium rounded-lg transition-colors flex items-center justify-center gap-1">
                                     <i class="fa-solid ${isOpen ? 'fa-chevron-up' : 'fa-chevron-down'} text-[10px]"></i>
-                                    <span>${isOpen ? 'Tutup' : '21 Kolom'}</span>
+                                    <span>${isOpen ? 'Tutup' : 'Detail'}</span>
                                 </button>
                                 <button onclick="openModal(${realIdx})" class="px-2 py-1 bg-slate-100 hover:bg-brand-50 hover:text-brand-600 text-slate-600 text-[11px] rounded-lg transition-colors" title="Edit Naskah">
                                     <i class="fa-solid fa-pen"></i>
@@ -1409,7 +1473,7 @@ function handleSendLoA(payload) {
                     <td colspan="5" class="p-4 sm:p-5">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                             <span class="text-xs font-bold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
-                                <i class="fa-solid fa-table-cells text-brand-600"></i> Detail Lengkap 21 Kolom — ${escapeHtml(item.id)}
+                                <i class="fa-solid fa-table-cells text-brand-600"></i> Detail Naskah — ${escapeHtml(item.id)}
                             </span>
                             <button onclick="openModal(${realIdx})" class="text-xs font-semibold text-brand-600 hover:underline flex items-center gap-1">
                                 <i class="fa-solid fa-pen-to-square"></i> Edit Data Ini
